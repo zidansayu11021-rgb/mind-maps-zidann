@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+    <style>
+        /* CSS Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #080f19;
+            --secondary-color: #6b8cbc;
+            --accent-color: #113664;
+            --light-color: #f5f7fa;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto;
+        }
+        
+        .card {
+            background: rgb(255, 255, 255);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .biodata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--secondary-color);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            width: 50%;
+            padding: 0 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content:after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid white;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content:after {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid white;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+        
+        .targets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .target-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .target-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .hobbies-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .hobby-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .hobby-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .hobby-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            color: var(--accent-color);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+                left: 0 !important;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content:after {
+                display: none;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content:after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dengan biodata -->
+    <header>
+        <div class="container">
+            <h1>Muhammad Zidan Assuyuti</h1>
+            <p class="tagline">Mahasiswa | Teknik Informatika | Universitas Siliwangi</p>
+        </div>
+    </header>
+
+    <!-- Biodata Pribadi -->
+    <section id="biodata">
+        <div class="container">
+            <h2 class="section-title">Biodata Diri</h2>
+            <div class="card">
+                <div class="biodata-grid">
+                    <div class="info-item">
+                        <span class="info-label">Nama Lengkap:</span>
+                        <p>Muhammad Zidan Assuyuti</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Tempat, Tanggal Lahir:</span>
+                        <p>Kota Tasikmalaya, 12/06/2006</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Alamat:</span>
+                        <p>jln.M.Wijaya.Praja Kec.Mangkubumi</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email:</span>
+                        <p>zidansayuti11021@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">No. Telepon:</span>
+                        <p>089-603-178-252</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Pendidikan:</span>
+                        <p>Teknik Informatika - Universitas Siliwangi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cita-cita -->
+    <section id="cita-cita">
+        <div class="container">
+            <h2 class="section-title">Cita-cita Menjadi Masinis KAI</h2>
+            <div class="card">
+                <p>Saya bercita-cita menjadi seorang Masinis PT Kereta Api Indonesia (Persero) yang profesional, bertanggung jawab, dan dapat memberikan kontribusi positif bagi perkembangan transportasi kereta api di Indonesia</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobi -->
+    <section id="hobi">
+        <div class="container">
+            <h2 class="section-title">Hobi & Minat</h2>
+            <div class="hobbies-container">
+                <div class="hobby-card">
+                    <div class="hobby-icon">📚</div>
+                    <h3>Membaca</h3>
+                    <p>Buku fiksi dan non-fiksi</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎨</div>
+                    <h3>Seni</h3>
+                    <p>Melukis dan menggambar</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎵</div>
+                    <h3>Musik</h3>
+                    <p>Bermain gitar dan piano</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🚴</div>
+                    <h3>Olahraga</h3>
+                    <p>Bersepeda dan lari</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Kuliah -->
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">Timeline Perkuliahan</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Tahun 2025</div>
+                        <h3>Semester 1-2</h3>
+                        <p>Mengikuti orientasi kampus, mengambil mata kuliah dasar, dan bergabung dengan organisasi mahasiswa.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Tahun 2026</div>
+                        <h3>Semester 3-4</h3>
+                        <p>Mulai mengambil mata kuliah jurusan, mengikuti kompetisi akademik, dan menjadi asisten laboratorium.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Tahun 2027</div>
+                        <h3>Semester 5-6</div>
+                        <p>Mengikuti program magang, penelitian mandiri, dan persiapan untuk studi lanjut atau karir.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Tahun 2028</div>
+                        <h3>Semester 7-8</h3>
+                        <p>Menyelesaikan skripsi, mengikuti program pertukaran pelajar, dan persiapan kelulusan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target yang Akan Dicapai -->
+    <section id="target">
+        <div class="container">
+            <h2 class="section-title">Target yang Akan Dicapai</h2>
+            <div class="targets-grid">
+                <div class="target-card">
+                    <div class="target-title">Target Akademik</div>
+                    <ul>
+                        <li>IPK minimal 3.5</li>
+                        <li>Menyelesaikan skripsi dengan predikat cumlaude</li>
+                        <li>Mengikuti minimal 2 konferensi akademik</li>
+                        <li>Menerbitkan artikel di jurnal ilmiah</li>
+                    </ul>
+                </div>
+                <div class="target-card">
+                    <div class="target-title">Target Pengembangan Diri</div>
+                    <ul>
+                        <li>Menguasai 3 bahasa pemrograman</li>
+                        <li>Mengikuti program sertifikasi di bidang terkait</li>
+                        <li>Mengembangkan soft skills melalui organisasi</li>
+                        <li>Mengikuti program pertukaran pelajar</li>
+                    </ul>
+                </div>
+                <div class="target-card">
+                    <div class="target-title">Target Karir</div>
+                    <ul>
+                        <li>Magang di perusahaan ternama</li>
+                        <li>Membangun portfolio proyek pribadi</li>
+                        <li>Membangun jaringan profesional</li>
+                        <li>Mempersiapkan diri untuk dunia kerja</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Muhammad Zidan Assuyuti.</p>
+            <div class="social-links">
+                <a href="#" class="social-link">📘</a>
+                <a href="#" class="social-link">📷</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">💼</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript untuk interaksi sederhana
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animasi scroll halus untuk link navigasi
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 50,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animasi saat elemen muncul di viewport
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Terapkan animasi pada elemen yang diinginkan
+            const animatedElements = document.querySelectorAll('.card, .timeline-item, .hobby-card, .target-card');
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
